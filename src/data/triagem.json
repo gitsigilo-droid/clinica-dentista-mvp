@@ -1,0 +1,8 @@
+[
+  { "id": "dor", "rotulo": "Estou com dor de dente" },
+  { "id": "estetica", "rotulo": "Quero um sorriso mais bonito" },
+  { "id": "revisao", "rotulo": "Só quero fazer uma revisão" },
+  { "id": "sangramento", "rotulo": "Minha gengiva sangra" },
+  { "id": "falta", "rotulo": "Perdi um dente" },
+  { "id": "crianca", "rotulo": "É para uma criança" }
+]
