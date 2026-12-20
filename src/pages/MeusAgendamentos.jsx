@@ -1,24 +1,26 @@
 import { useState } from 'react'
 import { useLocation, useNavigate, Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import Alerta from '../components/Alerta'
 import Botao from '../components/Botao'
 import Modal from '../components/Modal'
 import EstadoVazio from '../components/EstadoVazio'
-import { lerAgendamentos, cancelarAgendamento } from '../services/api'
-
-const formatarData = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR')
+import { lerAgendamentosDoPaciente, cancelarAgendamento } from '../services/api'
+import { formatarData } from '../utils'
 
 export default function MeusAgendamentos() {
+  const { usuario } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
-  const [lista, setLista] = useState(lerAgendamentos)
+  // Cada paciente vê só os próprios agendamentos.
+  const [lista, setLista] = useState(() => lerAgendamentosDoPaciente(usuario.id))
   const [alvo, setAlvo] = useState(null)
   const [aviso, setAviso] = useState(location.state?.sucesso ? location.state.nome : null)
   const [cancelado, setCancelado] = useState(false)
 
   function confirmarCancelamento() {
     cancelarAgendamento(alvo.id)
-    setLista(lerAgendamentos())
+    setLista(lerAgendamentosDoPaciente(usuario.id))
     setAlvo(null)
     setAviso(null)
     setCancelado(true)
@@ -59,7 +61,13 @@ export default function MeusAgendamentos() {
                 <p>{a.dentistaNome}</p>
                 <p>{formatarData(a.data)} às {a.horario}</p>
               </div>
-              <Botao variante="perigo" onClick={() => setAlvo(a)}>Cancelar</Botao>
+              <div className="lista__acoes">
+                {a.status === 'concluido' ? (
+                  <span className="selo selo--ok">Concluída</span>
+                ) : (
+                  <Botao variante="perigo" onClick={() => setAlvo(a)}>Cancelar</Botao>
+                )}
+              </div>
             </li>
           ))}
         </ul>

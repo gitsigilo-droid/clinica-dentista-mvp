@@ -6,19 +6,20 @@ import Loader from '../components/Loader'
 import Tooltip from '../components/Tooltip'
 import { getServicos, getDentistas, salvarAgendamento, lerAgendamentos } from '../services/api'
 import { useCarregar } from '../hooks'
-
-const hoje = () => new Date().toISOString().slice(0, 10)
+import { useAuth } from '../context/AuthContext'
+import { hojeISO } from '../utils'
 
 export default function Agendar() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const { usuario } = useAuth()
 
   const servicos = useCarregar(getServicos)
   const dentistas = useCarregar(getDentistas)
 
   const [form, setForm] = useState({
-    nome: '',
-    telefone: '',
+    nome: usuario.nome,
+    telefone: usuario.telefone ?? '',
     servicoId: params.get('servico') ?? '',
     dentistaId: '',
     data: '',
@@ -61,6 +62,8 @@ export default function Agendar() {
     const servico = servicos.dados.find((s) => s.id === Number(form.servicoId))
     await salvarAgendamento({
       ...form,
+      pacienteId: usuario.id,
+      pacienteNome: form.nome,
       servicoNome: servico.nome,
       dentistaNome: dentista.nome,
     })
@@ -106,7 +109,7 @@ export default function Agendar() {
             {dentistas.dados.map((d) => <option key={d.id} value={d.id}>{d.nome} · {d.especialidade}</option>)}
           </select>)}
         {campo('data', 'Data',
-          <input id="data" name="data" type="date" min={hoje()} value={form.data} onChange={mudar} />)}
+          <input id="data" name="data" type="date" min={hojeISO()} value={form.data} onChange={mudar} />)}
 
         <div className={`campo ${erros.horario ? 'campo--erro' : ''}`}>
           <span className="rotulo">

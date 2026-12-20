@@ -1,21 +1,37 @@
 import { useState } from 'react'
-import { NavLink, Link } from 'react-router-dom'
+import { NavLink, Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
-const links = [
-  { para: '/', rotulo: 'Início' },
-  { para: '/servicos', rotulo: 'Serviços' },
-  { para: '/agendar', rotulo: 'Agendar' },
-  { para: '/meus-agendamentos', rotulo: 'Meus agendamentos' },
-]
+function linksDo(usuario) {
+  const base = [
+    { para: '/', rotulo: 'Início' },
+    { para: '/servicos', rotulo: 'Serviços' },
+  ]
+  if (usuario?.perfil === 'dentista') return [...base, { para: '/painel', rotulo: 'Painel' }]
+  return [
+    ...base,
+    { para: '/agendar', rotulo: 'Agendar' },
+    ...(usuario ? [{ para: '/meus-agendamentos', rotulo: 'Meus agendamentos' }] : []),
+  ]
+}
 
 export default function Header() {
   const [aberto, setAberto] = useState(false)
+  const { usuario, sair } = useAuth()
+  const navigate = useNavigate()
+  const fechar = () => setAberto(false)
+
+  function aoSair() {
+    sair()
+    fechar()
+    navigate('/')
+  }
 
   return (
     <header className="header">
       <div className="container header__barra">
-        <Link to="/" className="header__logo" onClick={() => setAberto(false)}>
-          <span aria-hidden="true">🦷</span> Sorriso Claro
+        <Link to="/" className="header__logo" onClick={fechar}>
+          <span aria-hidden="true">🦷</span> OdontoVida
         </Link>
         <button
           className="header__menu"
@@ -26,17 +42,27 @@ export default function Header() {
           {aberto ? '✕' : '☰'}
         </button>
         <nav className={`header__nav ${aberto ? 'header__nav--aberto' : ''}`}>
-          {links.map((l) => (
+          {linksDo(usuario).map((l) => (
             <NavLink
               key={l.para}
               to={l.para}
               end={l.para === '/'}
-              onClick={() => setAberto(false)}
+              onClick={fechar}
               className={({ isActive }) => (isActive ? 'ativo' : '')}
             >
               {l.rotulo}
             </NavLink>
           ))}
+          {usuario ? (
+            <span className="header__usuario">
+              <span>Olá, {usuario.nome.split(' ')[0]}</span>
+              <button className="header__sair" onClick={aoSair}>Sair</button>
+            </span>
+          ) : (
+            <NavLink to="/login" onClick={fechar} className={({ isActive }) => `header__entrar ${isActive ? 'ativo' : ''}`}>
+              Entrar
+            </NavLink>
+          )}
         </nav>
       </div>
     </header>
