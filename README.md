@@ -15,6 +15,7 @@ Projeto do MVP da disciplina **Desenvolvimento Front-end Avançado**.
 - **Agendar** (só paciente logado): formulário com validação, horários por dentista e data, horários já reservados riscados
 - **Meus agendamentos** (só paciente logado): cada paciente vê apenas as próprias consultas e pode cancelar, com modal de confirmação
 - **Painel do dentista** (`/painel`, só dentista logado): agenda do próprio dentista, resumo do dia, filtros, concluir e cancelar consultas
+- **Painel administrativo** (`/admin`, só administração): relatórios mensais com faturamento, ticket médio, cancelamentos, gráfico dos últimos 6 meses, desempenho por dentista, serviços mais procurados, agenda geral com filtros e exportação em CSV
 - **404** para rotas inexistentes
 
 ## Tecnologias
@@ -48,9 +49,12 @@ Senha de todas: `123456`.
 | Perfil | E-mail |
 |---|---|
 | Paciente | `ana@email.com`, `bruno@email.com` |
+| Administração | `admin@odontovida.com` |
 | Dentista | `helena@odontovida.com`, `rafael@odontovida.com`, `camila@odontovida.com` |
 
 > O login é **simulado**: usuários e senhas ficam em JSON no código, e a sessão no `localStorage`. Serve para demonstrar o fluxo, não oferece segurança real. Em um sistema de verdade isso viria de uma API com autenticação.
+
+Os dados de exemplo incluem 6 meses de histórico fictício, gerado em `src/services/historico.js`. Para recomeçar do zero, limpe os dados do site no navegador.
 
 Para ver a tela de erro de carregamento, abra `/servicos?erro=1`.
 
@@ -64,6 +68,7 @@ src/
 ├── data/         # JSON simulando o servidor
 ├── styles/       # CSS global
 ├── context/      # AuthContext: usuário logado
+├── relatorios.js # cálculos dos relatórios (funções puras)
 ├── hooks.js      # useCarregar (carregando / erro / dados)
 ├── App.jsx       # rotas
 └── main.jsx      # ponto de entrada
@@ -80,7 +85,8 @@ src/
 | `Tooltip` | cartões de serviço e formulário de agendamento |
 | `Modal` | cancelamento em Meus agendamentos e no Painel |
 | `CartaoResumo` | números do Painel do dentista |
-| `RotaProtegida` | Agendar, Meus agendamentos e Painel |
+| `RotaProtegida` | Agendar, Meus agendamentos, Painel e Administração |
+| `GraficoBarras` | gráfico de faturamento da Administração (CSS puro) |
 | `CampoBusca`, `EstadoVazio`, `Header`, `Footer`, `Triagem` | ver código |
 
 ## Navegação (React Router)

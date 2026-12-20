@@ -180,3 +180,32 @@ code { background: #e9f1f2; padding: .05rem .35rem; border-radius: 6px; }
   .header__usuario { padding: .7rem 0; justify-content: space-between; }
   .resumos { grid-template-columns: 1fr; }
 }
+
+/* Administração */
+.resumos--5 { grid-template-columns: repeat(5, 1fr); }
+.resumo small { margin-top: .25rem; opacity: .85; font-size: .78rem; }
+.campo--mes { max-width: 220px; }
+.painel-bloco { background: #fff; border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 1.25rem; margin-bottom: 1.25rem; }
+.painel-bloco h2 { margin-top: 0; }
+.duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.barras { display: flex; align-items: stretch; gap: .75rem; height: 230px; }
+.barra { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .3rem; background: none; border: 0; cursor: pointer; font: inherit; padding: 0; min-width: 0; }
+.barra__coluna { width: 100%; max-width: 64px; min-height: 4px; background: #b8dde0; border-radius: 8px 8px 0 0; transition: height .5s ease, background .2s; }
+.barra:hover .barra__coluna { background: #8cc8cd; }
+.barra--ativa .barra__coluna { background: var(--cor-primaria); }
+.barra__valor { font-size: .75rem; color: var(--cor-suave); }
+.barra__rotulo { font-size: .8rem; font-weight: 600; }
+.tabela { width: 100%; border-collapse: collapse; }
+.tabela th, .tabela td { text-align: left; padding: .5rem .4rem; border-bottom: 1px solid var(--cor-borda); }
+.tabela th { color: var(--cor-suave); font-size: .85rem; }
+.ranking { list-style: none; margin: 0; padding: 0; }
+.ranking li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--cor-borda); }
+.filtros-linha { display: flex; gap: 1rem; flex-wrap: wrap; }
+.filtros-linha .campo { min-width: 200px; }
+.selo--agendado { background: #e9f4fb; color: #1d6a99; }
+.selo--concluido { background: #e8f7ee; color: #1e7a45; }
+.selo--cancelado { background: #fdecea; color: var(--cor-erro); }
+@media (max-width: 900px) { .resumos--5 { grid-template-columns: repeat(2, 1fr); } .duas-colunas { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .resumos--5 { grid-template-columns: 1fr; } .barras { gap: .3rem; } .barra__valor { font-size: .6rem; } }
+.secao__topo { flex-wrap: wrap; gap: .75rem; }
+.secao__topo .botao { white-space: nowrap; }

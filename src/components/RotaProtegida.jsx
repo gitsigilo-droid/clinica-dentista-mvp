@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { paginaInicial } from '../utils'
 
 // Só renderiza a página se houver login (e o perfil certo, quando pedido).
 export default function RotaProtegida({ perfil, children }) {
@@ -11,7 +12,7 @@ export default function RotaProtegida({ perfil, children }) {
     return <Navigate to="/login" replace state={{ de: location.pathname + location.search }} />
   }
   if (perfil && usuario.perfil !== perfil) {
-    return <Navigate to={usuario.perfil === 'dentista' ? '/painel' : '/'} replace />
+    return <Navigate to={paginaInicial(usuario.perfil)} replace />
   }
   return children
 }

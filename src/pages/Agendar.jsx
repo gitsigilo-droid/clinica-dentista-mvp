@@ -30,7 +30,7 @@ export default function Agendar() {
 
   const dentista = dentistas.dados?.find((d) => d.id === Number(form.dentistaId))
   const ocupados = lerAgendamentos()
-    .filter((a) => a.dentistaId === form.dentistaId && a.data === form.data)
+    .filter((a) => a.status !== 'cancelado' && a.dentistaId === form.dentistaId && a.data === form.data)
     .map((a) => a.horario)
 
   function mudar(e) {
@@ -64,6 +64,7 @@ export default function Agendar() {
       ...form,
       pacienteId: usuario.id,
       pacienteNome: form.nome,
+      valor: servico.preco,
       servicoNome: servico.nome,
       dentistaNome: dentista.nome,
     })

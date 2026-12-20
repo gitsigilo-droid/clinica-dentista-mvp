@@ -3,5 +3,6 @@
   { "id": 2, "perfil": "paciente", "nome": "Bruno Lima", "email": "bruno@email.com", "senha": "123456", "telefone": "(86) 99999-2222" },
   { "id": 101, "perfil": "dentista", "dentistaId": 1, "nome": "Dra. Helena Duarte", "email": "helena@odontovida.com", "senha": "123456" },
   { "id": 102, "perfil": "dentista", "dentistaId": 2, "nome": "Dr. Rafael Moura", "email": "rafael@odontovida.com", "senha": "123456" },
-  { "id": 103, "perfil": "dentista", "dentistaId": 3, "nome": "Dra. Camila Reis", "email": "camila@odontovida.com", "senha": "123456" }
+  { "id": 103, "perfil": "dentista", "dentistaId": 3, "nome": "Dra. Camila Reis", "email": "camila@odontovida.com", "senha": "123456" },
+  { "id": 200, "perfil": "admin", "nome": "Gabriel (Administração)", "email": "admin@odontovida.com", "senha": "123456" }
 ]

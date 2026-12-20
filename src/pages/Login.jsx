@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import Botao from '../components/Botao'
 import Alerta from '../components/Alerta'
+import { paginaInicial } from '../utils'
 
 export default function Login() {
   const { usuario, entrar } = useAuth()
@@ -13,7 +14,7 @@ export default function Login() {
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
 
-  if (usuario) return <Navigate to={usuario.perfil === 'dentista' ? '/painel' : '/'} replace />
+  if (usuario) return <Navigate to={paginaInicial(usuario.perfil)} replace />
 
   async function enviar(e) {
     e.preventDefault()
@@ -25,7 +26,7 @@ export default function Login() {
     setEnviando(true)
     try {
       const logado = await entrar(email, senha)
-      const padrao = logado.perfil === 'dentista' ? '/painel' : '/meus-agendamentos'
+      const padrao = logado.perfil === 'paciente' ? '/meus-agendamentos' : paginaInicial(logado.perfil)
       // Volta para a página que o usuário tentou abrir antes de fazer login.
       navigate(location.state?.de ?? padrao, { replace: true })
     } catch (err) {
@@ -57,6 +58,8 @@ export default function Login() {
         Paciente: <code>ana@email.com</code> ou <code>bruno@email.com</code>
         <br />
         Dentista: <code>helena@odontovida.com</code>, <code>rafael@odontovida.com</code> ou <code>camila@odontovida.com</code>
+        <br />
+        Administração: <code>admin@odontovida.com</code>
         <br />
         O login é simulado, só para demonstração.
       </Alerta>

@@ -7,6 +7,7 @@ function linksDo(usuario) {
     { para: '/', rotulo: 'Início' },
     { para: '/servicos', rotulo: 'Serviços' },
   ]
+  if (usuario?.perfil === 'admin') return [...base, { para: '/admin', rotulo: 'Administração' }]
   if (usuario?.perfil === 'dentista') return [...base, { para: '/painel', rotulo: 'Painel' }]
   return [
     ...base,

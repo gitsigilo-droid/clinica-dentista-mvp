@@ -4,6 +4,7 @@ import triagem from '../data/triagem.json'
 import usuarios from '../data/usuarios.json'
 import semente from '../data/agendamentos.json'
 import { hojeISO } from '../utils'
+import { gerarHistorico } from './historico'
 
 // Simula uma requisição de rede: lê o JSON local depois de um pequeno atraso.
 // Se "falhar" for true, rejeita a promessa para exercitar a tela de erro.
@@ -27,7 +28,7 @@ export async function getServicoPorId(id, opcoes) {
 
 // "Banco de dados" dos agendamentos: localStorage, para sobreviver ao recarregar.
 // Na primeira visita ele é preenchido com consultas de exemplo (data/agendamentos.json).
-const CHAVE = 'odontovida:agendamentos'
+const CHAVE = 'odontovida:agendamentos:v2'
 
 function ler() {
   try {
@@ -40,7 +41,9 @@ function ler() {
     ...a,
     id: `exemplo-${i}`,
     data: hojeISO(dias),
+    valor: servicos.find((s) => s.nome === a.servicoNome)?.preco ?? 0,
   }))
+  inicial.push(...gerarHistorico())
   localStorage.setItem(CHAVE, JSON.stringify(inicial))
   return inicial
 }
@@ -48,10 +51,14 @@ function ler() {
 const gravar = (lista) => localStorage.setItem(CHAVE, JSON.stringify(lista))
 
 export const lerAgendamentos = ler
+// Consultas canceladas ficam guardadas (para os relatórios), mas somem das listas de uso diário.
+const ativos = (lista) => lista.filter((a) => a.status !== 'cancelado')
 export const lerAgendamentosDoPaciente = (pacienteId) =>
-  ler().filter((a) => a.pacienteId === pacienteId)
+  ativos(ler()).filter((a) => a.pacienteId === pacienteId)
 export const lerAgendamentosDoDentista = (dentistaId) =>
-  ler().filter((a) => Number(a.dentistaId) === Number(dentistaId))
+  ativos(ler()).filter((a) => Number(a.dentistaId) === Number(dentistaId))
+
+export const getTodosAgendamentos = () => simular(ler(), { atraso: 700 })
 
 export const getAgendaDoDentista = (dentistaId) =>
   simular(lerAgendamentosDoDentista(dentistaId), { atraso: 600 })
@@ -63,7 +70,7 @@ export function salvarAgendamento(dados) {
 }
 
 export function cancelarAgendamento(id) {
-  gravar(ler().filter((a) => a.id !== id))
+  gravar(ler().map((a) => (a.id === id ? { ...a, status: 'cancelado' } : a)))
 }
 
 export function atualizarStatus(id, status) {
