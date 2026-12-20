@@ -8,7 +8,11 @@ import Agendar from './pages/Agendar'
 import MeusAgendamentos from './pages/MeusAgendamentos'
 import Login from './pages/Login'
 import Painel from './pages/Painel'
-import Admin from './pages/Admin'
+import LoginAdmin from './pages/LoginAdmin'
+import AdminLayout from './pages/admin/AdminLayout'
+import Relatorios from './pages/admin/Relatorios'
+import AdminServicos from './pages/admin/AdminServicos'
+import AdminAgendamentos from './pages/admin/AdminAgendamentos'
 import RotaProtegida from './components/RotaProtegida'
 import NaoEncontrada from './pages/NaoEncontrada'
 
@@ -25,7 +29,12 @@ export default function App() {
           <Route path="/agendar" element={<RotaProtegida perfil="paciente"><Agendar /></RotaProtegida>} />
           <Route path="/meus-agendamentos" element={<RotaProtegida perfil="paciente"><MeusAgendamentos /></RotaProtegida>} />
           <Route path="/painel" element={<RotaProtegida perfil="dentista"><Painel /></RotaProtegida>} />
-          <Route path="/admin" element={<RotaProtegida perfil="admin"><Admin /></RotaProtegida>} />
+          <Route path="/admin/login" element={<LoginAdmin />} />
+          <Route path="/admin" element={<RotaProtegida perfil="admin"><AdminLayout /></RotaProtegida>}>
+            <Route index element={<Relatorios />} />
+            <Route path="agendamentos" element={<AdminAgendamentos />} />
+            <Route path="servicos" element={<AdminServicos />} />
+          </Route>
           <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </main>

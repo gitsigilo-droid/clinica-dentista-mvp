@@ -11,11 +11,14 @@ Projeto do MVP da disciplina **Desenvolvimento Front-end Avançado**.
 - **Início**: apresentação, triagem ("o que você está sentindo?") e serviços em destaque
 - **Serviços**: busca, filtro por categoria (guardados na URL), mensagem de "nenhum serviço encontrado"
 - **Detalhe do serviço** (`/servicos/:id`)
-- **Login simulado** (`/login`) com dois perfis, paciente e dentista
+- **Login simulado** (`/login`) para paciente e dentista, e uma página separada para a administração (`/admin/login`, link no rodapé)
 - **Agendar** (só paciente logado): formulário com validação, horários por dentista e data, horários já reservados riscados
 - **Meus agendamentos** (só paciente logado): cada paciente vê apenas as próprias consultas e pode cancelar, com modal de confirmação
 - **Painel do dentista** (`/painel`, só dentista logado): agenda do próprio dentista, resumo do dia, filtros, concluir e cancelar consultas
-- **Painel administrativo** (`/admin`, só administração): relatórios mensais com faturamento, ticket médio, cancelamentos, gráfico dos últimos 6 meses, desempenho por dentista, serviços mais procurados, agenda geral com filtros e exportação em CSV
+- **Administração** (`/admin`, só administração), com menu lateral que recolhe e abre ao passar o mouse:
+  - **Relatórios:** faturamento, ticket médio, cancelamentos, gráfico dos últimos 6 meses, desempenho por dentista, serviços mais procurados e exportação em CSV
+  - **Agendamentos:** todas as consultas, com filtros por mês, dentista, situação e paciente, e ações de concluir e cancelar
+  - **Serviços e preços:** criar, editar, ativar/desativar e excluir serviços
 - **404** para rotas inexistentes
 
 ## Tecnologias

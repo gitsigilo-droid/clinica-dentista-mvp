@@ -209,3 +209,27 @@ code { background: #e9f1f2; padding: .05rem .35rem; border-radius: 6px; }
 @media (max-width: 720px) { .resumos--5 { grid-template-columns: 1fr; } .barras { gap: .3rem; } .barra__valor { font-size: .6rem; } }
 .secao__topo { flex-wrap: wrap; gap: .75rem; }
 .secao__topo .botao { white-space: nowrap; }
+
+/* Layout da administração: lateral recolhida que abre ao passar o mouse */
+.admin { display: grid; grid-template-columns: 64px 1fr; align-items: start; }
+.admin__conteudo { width: min(1080px, 100% - 2rem); margin-inline: auto; min-width: 0; }
+.lateral { position: sticky; top: 58px; height: calc(100vh - 58px); width: 64px; overflow: hidden; background: #fff; border-right: 1px solid var(--cor-borda); z-index: 6; transition: width .2s ease, box-shadow .2s; }
+.lateral:hover, .lateral:focus-within { width: 230px; box-shadow: 6px 0 18px rgba(0,0,0,.08); }
+.lateral nav { display: flex; flex-direction: column; padding: .75rem .5rem; gap: .25rem; }
+.lateral__item { display: flex; align-items: center; gap: .9rem; padding: .7rem; border-radius: 10px; text-decoration: none; color: var(--cor-suave); white-space: nowrap; }
+.lateral__item:hover { background: var(--cor-fundo); }
+.lateral__item.ativo { background: #e0f2f3; color: var(--cor-primaria-escura); font-weight: 600; }
+.lateral__icone { font-size: 1.25rem; width: 1.5rem; text-align: center; flex-shrink: 0; }
+.lateral__rotulo { opacity: 0; transition: opacity .15s; }
+.lateral:hover .lateral__rotulo, .lateral:focus-within .lateral__rotulo { opacity: 1; }
+.chave { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
+.lista__item--inativo { opacity: .6; }
+.form-servico__grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 1rem; }
+.campo textarea { padding: .65rem .8rem; border: 1px solid var(--cor-borda); border-radius: 10px; font: inherit; resize: vertical; }
+@media (max-width: 720px) {
+  .admin { grid-template-columns: 1fr; }
+  .lateral, .lateral:hover, .lateral:focus-within { position: static; width: 100%; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--cor-borda); box-shadow: none; }
+  .lateral nav { flex-direction: row; overflow-x: auto; }
+  .lateral__rotulo { opacity: 1; font-size: .85rem; }
+  .lateral__item { flex-direction: column; gap: .2rem; padding: .5rem .7rem; }
+}

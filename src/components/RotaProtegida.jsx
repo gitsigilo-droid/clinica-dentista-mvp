@@ -9,7 +9,7 @@ export default function RotaProtegida({ perfil, children }) {
 
   if (!usuario) {
     // Guarda de onde veio, para voltar depois do login.
-    return <Navigate to="/login" replace state={{ de: location.pathname + location.search }} />
+    return <Navigate to={perfil === 'admin' ? '/admin/login' : '/login'} replace state={{ de: location.pathname + location.search }} />
   }
   if (perfil && usuario.perfil !== perfil) {
     return <Navigate to={paginaInicial(usuario.perfil)} replace />

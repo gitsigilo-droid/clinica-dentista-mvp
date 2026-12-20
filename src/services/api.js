@@ -17,12 +17,50 @@ function simular(dado, { falhar = false, atraso = 700 } = {}) {
   })
 }
 
-export const getServicos = (opcoes) => simular(servicos, opcoes)
+// Serviços ficam no localStorage para a administração poder editar.
+// Na primeira visita são copiados de data/servicos.json.
+const CHAVE_SERVICOS = 'odontovida:servicos'
+
+function lerServicos() {
+  try {
+    const bruto = localStorage.getItem(CHAVE_SERVICOS)
+    if (bruto !== null) return JSON.parse(bruto)
+  } catch {
+    return []
+  }
+  const inicial = servicos.map((s) => ({ ...s, ativo: true }))
+  localStorage.setItem(CHAVE_SERVICOS, JSON.stringify(inicial))
+  return inicial
+}
+
+const gravarServicos = (lista) => localStorage.setItem(CHAVE_SERVICOS, JSON.stringify(lista))
+const servicosAtivos = () => lerServicos().filter((s) => s.ativo !== false)
+
+// Pacientes só enxergam serviços ativos.
+export const getServicos = (opcoes) => simular(servicosAtivos(), opcoes)
+export const getTodosServicos = () => simular(lerServicos(), { atraso: 500 })
+
+export function salvarServico(dados) {
+  const lista = lerServicos()
+  if (dados.id) {
+    gravarServicos(lista.map((s) => (s.id === dados.id ? { ...s, ...dados } : s)))
+  } else {
+    const id = Math.max(0, ...lista.map((s) => s.id)) + 1
+    gravarServicos([...lista, { sintomas: [], ativo: true, ...dados, id }])
+  }
+}
+
+export const alternarServico = (id) =>
+  gravarServicos(lerServicos().map((s) => (s.id === id ? { ...s, ativo: s.ativo === false } : s)))
+
+export const excluirServico = (id) => gravarServicos(lerServicos().filter((s) => s.id !== id))
+
+export const lerTodosServicos = lerServicos
 export const getDentistas = (opcoes) => simular(dentistas, { atraso: 400, ...opcoes })
 export const getTriagem = () => simular(triagem, { atraso: 200 })
 
 export async function getServicoPorId(id, opcoes) {
-  const lista = await simular(servicos, opcoes)
+  const lista = await simular(servicosAtivos(), opcoes)
   return lista.find((s) => s.id === Number(id)) ?? null
 }
 
