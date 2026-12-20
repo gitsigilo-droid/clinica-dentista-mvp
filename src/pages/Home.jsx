@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import Triagem from '../components/Triagem'
+import Carrossel from '../components/Carrossel'
+import fotos from '../data/fotos.json'
 import CartaoServico from '../components/CartaoServico'
 import Loader from '../components/Loader'
 import Alerta from '../components/Alerta'
@@ -23,6 +25,14 @@ export default function Home() {
       </section>
 
       <div className="container">
+        <section className="bloco-carrossel" aria-labelledby="titulo-clinica">
+          <div className="secao__topo">
+            <h2 id="titulo-clinica">Conheça a clínica</h2>
+            <Link to="/clinica">Ver mais fotos</Link>
+          </div>
+          <Carrossel itens={fotos} />
+        </section>
+
         <Triagem />
 
         <section>

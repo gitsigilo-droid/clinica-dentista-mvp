@@ -46,6 +46,7 @@ O login é simulado: usuários e senhas ficam num JSON. Serve para mostrar o flu
 - **Agendar** e **Meus agendamentos:** só para paciente logado. Cada paciente vê as próprias consultas.
 - **Painel do dentista:** agenda do dentista, resumo do dia, concluir e cancelar consultas.
 - **Administração:** menu lateral que abre ao passar o mouse, com relatórios, agendamentos e gestão de serviços e preços.
+- **A clínica:** galeria de fotos, e um carrossel na página inicial. As fotos ficam em `public/img` e são listadas em `src/data/fotos.json`.
 - **Política de Privacidade** e aviso de cookies.
 - **404** para endereços que não existem.
 
@@ -59,7 +60,7 @@ O login é simulado: usuários e senhas ficam num JSON. Serve para mostrar o flu
 
 ## Componentes reutilizados
 
-`Botao`, `Alerta`, `Loader`, `Modal`, `Tooltip`, `CartaoServico`, `CartaoResumo`, `CampoBusca`, `EstadoVazio`, `FormularioLogin` e `Icone` aparecem em várias páginas. Os `.jsx` ficam em `src/components`.
+`Botao`, `Carrossel`, `Alerta`, `Loader`, `Modal`, `Tooltip`, `CartaoServico`, `CartaoResumo`, `CampoBusca`, `EstadoVazio`, `FormularioLogin` e `Icone` aparecem em várias páginas. Os `.jsx` ficam em `src/components`.
 
 ## Estrutura
 

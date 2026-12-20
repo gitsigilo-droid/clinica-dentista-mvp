@@ -1,0 +1,5 @@
+[
+  { "id": "recepcao", "arquivo": "/img/recepcao.jpg", "titulo": "Recepção", "descricao": "Um espaço claro e tranquilo para você esperar com conforto." },
+  { "id": "sala", "arquivo": "/img/sala.jpg", "titulo": "Sala de atendimento", "descricao": "Consultórios equipados, com cadeira ajustável e luz natural." },
+  { "id": "radiologia", "arquivo": "/img/radiologia.jpg", "titulo": "Sala de radiologia", "descricao": "Raio-X panorâmico na própria clínica, sem precisar sair para fazer exames." }
+]
