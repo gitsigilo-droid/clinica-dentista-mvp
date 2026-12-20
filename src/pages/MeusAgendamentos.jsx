@@ -12,7 +12,6 @@ export default function MeusAgendamentos() {
   const { usuario } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
-  // Cada paciente vê só os próprios agendamentos.
   const [lista, setLista] = useState(() => lerAgendamentosDoPaciente(usuario.id))
   const [alvo, setAlvo] = useState(null)
   const [aviso, setAviso] = useState(location.state?.sucesso ? location.state.nome : null)
@@ -28,7 +27,6 @@ export default function MeusAgendamentos() {
 
   function fecharAviso() {
     setAviso(null)
-    // Limpa o state da rota para o aviso não voltar ao recarregar.
     navigate(location.pathname, { replace: true, state: null })
   }
 

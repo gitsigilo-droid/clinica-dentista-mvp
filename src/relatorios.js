@@ -1,6 +1,5 @@
 import servicos from './data/servicos.json'
 
-// Funções puras de relatório: recebem a lista de agendamentos e devolvem números.
 export const valorDe = (a) => a.valor ?? servicos.find((s) => s.nome === a.servicoNome)?.preco ?? 0
 const soma = (lista) => lista.reduce((t, a) => t + valorDe(a), 0)
 
@@ -61,7 +60,6 @@ export function variacao(atual, anterior) {
   return (atual - anterior) / anterior
 }
 
-// CSV com ; e BOM, para abrir direto no Excel em português.
 export function gerarCSV(lista) {
   const campo = (v) => `"${String(v).replace(/"/g, '""')}"`
   const linhas = [['Data', 'Horário', 'Paciente', 'Dentista', 'Serviço', 'Status', 'Valor']]

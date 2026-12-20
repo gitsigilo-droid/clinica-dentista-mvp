@@ -9,6 +9,7 @@ import Loader from '../../components/Loader'
 import Alerta from '../../components/Alerta'
 import Botao from '../../components/Botao'
 import Tooltip from '../../components/Tooltip'
+import Icone from '../../components/Icone'
 import CartaoResumo from '../../components/CartaoResumo'
 import GraficoBarras from '../../components/GraficoBarras'
 
@@ -31,7 +32,6 @@ export default function Relatorios() {
   const servicos = useMemo(() => topServicos(doPeriodo), [doPeriodo])
 
   const emAndamento = mes === MESES[MESES.length - 1]
-  // Mês pela metade não pode ser comparado com um mês fechado.
   const varReceita = anterior && !emAndamento ? variacao(resumo.receita, anterior.receita) : null
 
   function exportar() {
@@ -109,7 +109,7 @@ export default function Relatorios() {
             <section className="painel-bloco">
               <h2>
                 Serviços mais procurados{' '}
-                <Tooltip texto="Ranking por número de consultas concluídas no mês.">ⓘ</Tooltip>
+                <Tooltip texto="Ranking por número de consultas concluídas no mês."><Icone nome="info" tamanho={16} /></Tooltip>
               </h2>
               {servicos.length === 0 ? (
                 <p className="dica">Sem consultas concluídas neste mês.</p>

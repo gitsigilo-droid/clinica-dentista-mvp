@@ -8,6 +8,8 @@ import Agendar from './pages/Agendar'
 import MeusAgendamentos from './pages/MeusAgendamentos'
 import Login from './pages/Login'
 import Painel from './pages/Painel'
+import Privacidade from './pages/Privacidade'
+import CookieBanner from './components/CookieBanner'
 import LoginAdmin from './pages/LoginAdmin'
 import AdminLayout from './pages/admin/AdminLayout'
 import Relatorios from './pages/admin/Relatorios'
@@ -26,6 +28,7 @@ export default function App() {
           <Route path="/servicos" element={<Servicos />} />
           <Route path="/servicos/:id" element={<ServicoDetalhe />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/privacidade" element={<Privacidade />} />
           <Route path="/agendar" element={<RotaProtegida perfil="paciente"><Agendar /></RotaProtegida>} />
           <Route path="/meus-agendamentos" element={<RotaProtegida perfil="paciente"><MeusAgendamentos /></RotaProtegida>} />
           <Route path="/painel" element={<RotaProtegida perfil="dentista"><Painel /></RotaProtegida>} />
@@ -39,6 +42,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <CookieBanner />
     </>
   )
 }

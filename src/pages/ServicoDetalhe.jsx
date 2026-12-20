@@ -26,8 +26,7 @@ export default function ServicoDetalhe() {
 
   return (
     <div className="container detalhe">
-      <Link to="/servicos" className="voltar">← Voltar aos serviços</Link>
-      <div className="detalhe__icone" aria-hidden="true">{servico.icone}</div>
+      <Link to="/servicos" className="voltar">Voltar aos serviços</Link>
       <span className="selo">{servico.categoria}</span>
       <h1>{servico.nome}</h1>
       <p className="detalhe__lead">{servico.descricao}</p>

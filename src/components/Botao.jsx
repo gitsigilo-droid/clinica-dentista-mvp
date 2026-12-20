@@ -1,4 +1,3 @@
-// Botão com estilo próprio, variantes e animação de clique (ver Botao em components.css).
 export default function Botao({
   children,
   variante = 'primario',

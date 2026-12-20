@@ -15,7 +15,6 @@ function lerSessao() {
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(lerSessao)
 
-  // `permitidos`: perfis aceitos nesta tela de login (ex.: só administração).
   async function entrar(email, senha, permitidos) {
     const logado = await autenticar(email, senha)
     if (permitidos && !permitidos.includes(logado.perfil)) {

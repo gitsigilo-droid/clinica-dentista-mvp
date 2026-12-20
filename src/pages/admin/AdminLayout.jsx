@@ -1,12 +1,12 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import Icone from '../../components/Icone'
 
 const ITENS = [
-  { para: '/admin', icone: '📊', rotulo: 'Relatórios', fim: true },
-  { para: '/admin/agendamentos', icone: '📅', rotulo: 'Agendamentos' },
-  { para: '/admin/servicos', icone: '🦷', rotulo: 'Serviços e preços' },
+  { para: '/admin', icone: 'relatorios', rotulo: 'Relatórios', fim: true },
+  { para: '/admin/agendamentos', icone: 'agenda', rotulo: 'Agendamentos' },
+  { para: '/admin/servicos', icone: 'dente', rotulo: 'Serviços e preços' },
 ]
 
-// Lateral recolhida (só ícones) que abre ao passar o mouse ou ao navegar por teclado.
 export default function AdminLayout() {
   return (
     <div className="admin">
@@ -14,7 +14,7 @@ export default function AdminLayout() {
         <nav>
           {ITENS.map((i) => (
             <NavLink key={i.para} to={i.para} end={i.fim} className={({ isActive }) => `lateral__item ${isActive ? 'ativo' : ''}`}>
-              <span className="lateral__icone" aria-hidden="true">{i.icone}</span>
+              <span className="lateral__icone"><Icone nome={i.icone} /></span>
               <span className="lateral__rotulo">{i.rotulo}</span>
             </NavLink>
           ))}

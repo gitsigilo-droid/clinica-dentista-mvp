@@ -4,6 +4,7 @@ import Botao from '../components/Botao'
 import Alerta from '../components/Alerta'
 import Loader from '../components/Loader'
 import Tooltip from '../components/Tooltip'
+import Icone from '../components/Icone'
 import { getServicos, getDentistas, salvarAgendamento, lerAgendamentos } from '../services/api'
 import { useCarregar } from '../hooks'
 import { useAuth } from '../context/AuthContext'
@@ -35,7 +36,6 @@ export default function Agendar() {
 
   function mudar(e) {
     const { name, value } = e.target
-    // Trocar dentista ou data invalida o horário escolhido antes.
     const limpar = name === 'dentistaId' || name === 'data' ? { horario: '' } : {}
     setForm({ ...form, [name]: value, ...limpar })
     setErros({ ...erros, [name]: undefined })
@@ -68,7 +68,6 @@ export default function Agendar() {
       servicoNome: servico.nome,
       dentistaNome: dentista.nome,
     })
-    // Redireciona e avisa a próxima página por meio do state da rota.
     navigate('/meus-agendamentos', { state: { sucesso: true, nome: form.nome } })
   }
 
@@ -115,7 +114,7 @@ export default function Agendar() {
         <div className={`campo ${erros.horario ? 'campo--erro' : ''}`}>
           <span className="rotulo">
             Horário{' '}
-            <Tooltip texto="Horários riscados já foram reservados para este dentista nesta data.">ⓘ</Tooltip>
+            <Tooltip texto="Horários riscados já foram reservados para este dentista nesta data."><Icone nome="info" tamanho={15} /></Tooltip>
           </span>
           {!dentista || !form.data ? (
             <p className="dica">Escolha o dentista e a data para ver os horários.</p>

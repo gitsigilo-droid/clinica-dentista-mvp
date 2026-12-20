@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import Botao from './Botao'
 
-// Modal de confirmação para ações críticas (ex.: cancelar consulta).
 export default function Modal({ aberto, titulo, children, textoConfirmar = 'Confirmar', aoConfirmar, aoFechar }) {
   useEffect(() => {
     if (!aberto) return

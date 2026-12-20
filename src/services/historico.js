@@ -1,7 +1,6 @@
 import servicos from '../data/servicos.json'
 import dentistas from '../data/dentistas.json'
 
-// Gerador pseudoaleatório com semente fixa: o histórico fictício é sempre o mesmo.
 function aleatorio(semente) {
   return () => {
     semente = (semente + 0x6d2b79f5) | 0
@@ -15,14 +14,12 @@ const NOMES = ['Carla Mendes', 'João Pedro', 'Marina Alves', 'Lucas Ferreira', 
 
 const dataLocal = (d) => d.toLocaleDateString('sv-SE')
 
-// Serviços baratos são mais frequentes; implante é raro.
 function sortearServico(rnd) {
   const pesos = servicos.map((s) => 1000 / s.preco)
   let r = rnd() * pesos.reduce((a, b) => a + b, 0)
   return servicos[pesos.findIndex((p) => (r -= p) < 0)]
 }
 
-// Cria consultas dos últimos meses (a clínica vem crescendo mês a mês).
 export function gerarHistorico(meses = 6) {
   const rnd = aleatorio(123)
   const hoje = new Date()

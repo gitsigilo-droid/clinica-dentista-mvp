@@ -12,7 +12,6 @@ export default function Servicos() {
   const [params, setParams] = useSearchParams()
   const busca = params.get('q') ?? ''
   const categoria = params.get('categoria') ?? 'Todas'
-  // Abrir /servicos?erro=1 força uma falha, para demonstrar a mensagem de erro.
   const falhar = params.get('erro') === '1'
 
   const { dados, carregando, erro } = useCarregar(() => getServicos({ falhar }), [falhar])

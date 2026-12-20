@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import Botao from './Botao'
 
-const VAZIO = { nome: '', categoria: '', preco: '', duracao: '', icone: '🦷', descricao: '', detalhes: '' }
+const VAZIO = { nome: '', categoria: '', preco: '', duracao: '', descricao: '', detalhes: '' }
 
-// Formulário de criação e edição de serviço (usado na administração).
 export default function FormularioServico({ inicial, categorias, aoSalvar, aoCancelar }) {
   const [form, setForm] = useState(inicial ? { ...VAZIO, ...inicial } : VAZIO)
   const [erros, setErros] = useState({})
@@ -57,7 +56,6 @@ export default function FormularioServico({ inicial, categorias, aoSalvar, aoCan
         </div>
         {campo('preco', 'Preço (R$)', { type: 'number', min: 0, step: '10', inputMode: 'decimal' })}
         {campo('duracao', 'Duração (min)', { type: 'number', min: 0, step: '5' })}
-        {campo('icone', 'Ícone (emoji)', { maxLength: 4 })}
       </div>
       <div className={`campo ${erros.descricao ? 'campo--erro' : ''}`}>
         <label htmlFor="s-descricao">Descrição curta</label>

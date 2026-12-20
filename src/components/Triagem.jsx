@@ -5,7 +5,6 @@ import { useCarregar } from '../hooks'
 import Botao from './Botao'
 import Loader from './Loader'
 
-// Diferencial do projeto: o paciente escolhe o que sente e recebe uma sugestão de serviço.
 export default function Triagem() {
   const navigate = useNavigate()
   const [escolha, setEscolha] = useState(null)
@@ -47,7 +46,7 @@ export default function Triagem() {
           {sugestoes.map((s) => (
             <li key={s.id}>
               <span>
-                {s.icone} <strong>{s.nome}</strong>
+                <strong>{s.nome}</strong>
               </span>
               <Botao variante="secundario" onClick={() => navigate(`/servicos/${s.id}`)}>
                 Saiba mais

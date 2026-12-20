@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import Icone from './Icone'
 
 function linksDo(usuario) {
   const base = [
@@ -32,7 +33,7 @@ export default function Header() {
     <header className="header">
       <div className="container header__barra">
         <Link to="/" className="header__logo" onClick={fechar}>
-          <span aria-hidden="true">🦷</span> OdontoVida
+          <Icone nome="dente" tamanho={24} /> OdontoVida
         </Link>
         <button
           className="header__menu"
@@ -40,7 +41,7 @@ export default function Header() {
           aria-expanded={aberto}
           onClick={() => setAberto(!aberto)}
         >
-          {aberto ? '✕' : '☰'}
+          <Icone nome={aberto ? 'fechar' : 'menu'} tamanho={24} />
         </button>
         <nav className={`header__nav ${aberto ? 'header__nav--aberto' : ''}`}>
           {linksDo(usuario).map((l) => (

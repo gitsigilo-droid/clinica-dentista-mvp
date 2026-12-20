@@ -28,7 +28,7 @@ export default function Home() {
         <section>
           <div className="secao__topo">
             <h2>Serviços em destaque</h2>
-            <Link to="/servicos">Ver todos →</Link>
+            <Link to="/servicos">Ver todos</Link>
           </div>
           {carregando && <Loader texto="Carregando serviços..." />}
           {erro && <Alerta tipo="erro" titulo="Ops!">{erro}</Alerta>}

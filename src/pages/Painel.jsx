@@ -10,6 +10,7 @@ import Modal from '../components/Modal'
 import Tooltip from '../components/Tooltip'
 import EstadoVazio from '../components/EstadoVazio'
 import CartaoResumo from '../components/CartaoResumo'
+import Icone from '../components/Icone'
 
 const FILTROS = ['Hoje', 'Próximas', 'Concluídas', 'Todas']
 
@@ -92,7 +93,7 @@ export default function Painel() {
                     <p>{a.servicoNome} · {formatarData(a.data)}</p>
                     <p>
                       <Tooltip texto="Telefone para contato com o paciente">
-                        <span>📞 {a.telefone}</span>
+                        <span className="com-icone"><Icone nome="telefone" tamanho={15} /> {a.telefone}</span>
                       </Tooltip>
                     </p>
                   </div>

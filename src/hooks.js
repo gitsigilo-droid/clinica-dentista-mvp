@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 
-// Hook de dados: encapsula carregando / erro / dados para qualquer chamada simulada.
 export function useCarregar(funcao, dependencias = []) {
   const [dados, setDados] = useState(null)
   const [carregando, setCarregando] = useState(true)

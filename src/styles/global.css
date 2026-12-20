@@ -233,3 +233,27 @@ code { background: #e9f1f2; padding: .05rem .35rem; border-radius: 6px; }
   .lateral__rotulo { opacity: 1; font-size: .85rem; }
   .lateral__item { flex-direction: column; gap: .2rem; padding: .5rem .7rem; }
 }
+
+/* Ícones, cookies e política */
+.icone { vertical-align: middle; flex-shrink: 0; }
+.alerta__icone { display: flex; padding-top: .1rem; }
+.alerta--sucesso .alerta__icone { color: #1e7a45; }
+.alerta--erro .alerta__icone { color: var(--cor-erro); }
+.alerta--aviso .alerta__icone { color: #9a6b00; }
+.alerta--info .alerta__icone { color: #1d6a99; }
+.alerta__fechar { display: flex; padding: .2rem; color: var(--cor-suave); }
+.header__logo { display: inline-flex; align-items: center; gap: .4rem; }
+.header__menu { padding: .25rem; color: var(--cor-texto); line-height: 0; }
+.cartao__icone { width: 48px; height: 48px; display: grid; place-items: center; background: #e0f2f3; color: var(--cor-primaria-escura); border-radius: 12px; }
+.vazio__icone { color: var(--cor-borda); line-height: 0; margin-bottom: .5rem; }
+.cartao__meta .icone, .tooltip .icone { color: var(--cor-suave); }
+.com-icone { display: inline-flex; align-items: center; gap: .35rem; }
+.footer__links { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; }
+.footer__links a, .footer__links button { color: var(--cor-suave); font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.cookies { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; max-width: 760px; margin-inline: auto; background: #fff; border: 1px solid var(--cor-borda); border-radius: var(--raio); box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 1rem 1.25rem; display: flex; gap: 1rem; align-items: center; z-index: 40; animation: entrar .3s ease; }
+.cookies p { margin: 0; font-size: .9rem; }
+.cookies__acoes { display: flex; gap: .5rem; flex-shrink: 0; }
+.texto-longo { max-width: 760px; }
+.texto-longo h2 { margin-top: 2rem; font-size: 1.2rem; }
+.texto-longo .tabela { margin-bottom: 1rem; }
+@media (max-width: 720px) { .cookies { flex-direction: column; align-items: stretch; } .cookies__acoes { justify-content: flex-end; } }

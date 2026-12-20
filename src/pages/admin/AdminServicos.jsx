@@ -80,7 +80,7 @@ export default function AdminServicos() {
               {visiveis.map((s) => (
                 <li key={s.id} className={`lista__item ${s.ativo === false ? 'lista__item--inativo' : ''}`}>
                   <div>
-                    <strong>{s.icone} {s.nome}</strong>
+                    <strong>{s.nome}</strong>
                     <p>{s.categoria} · {s.duracao} min · {formatarMoeda(s.preco)}</p>
                   </div>
                   <div className="lista__acoes">

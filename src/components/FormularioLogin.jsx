@@ -5,7 +5,6 @@ import { paginaInicial } from '../utils'
 import Botao from './Botao'
 import Alerta from './Alerta'
 
-// Formulário de login reutilizado pelo acesso comum e pelo acesso administrativo.
 export default function FormularioLogin({ titulo, subtitulo, permitidos }) {
   const { usuario, entrar } = useAuth()
   const navigate = useNavigate()
@@ -28,7 +27,6 @@ export default function FormularioLogin({ titulo, subtitulo, permitidos }) {
     try {
       const logado = await entrar(email, senha, permitidos)
       const padrao = logado.perfil === 'paciente' ? '/meus-agendamentos' : paginaInicial(logado.perfil)
-      // Volta para a página que o usuário tentou abrir antes de fazer login.
       navigate(location.state?.de ?? padrao, { replace: true })
     } catch (err) {
       setErro(err.message)

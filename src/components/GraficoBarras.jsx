@@ -1,4 +1,3 @@
-// Gráfico de barras em CSS puro. Cada barra é um botão que seleciona o mês.
 export default function GraficoBarras({ dados, selecionado, aoSelecionar, formatar, rotuloDe }) {
   const maximo = Math.max(...dados.map((d) => d.valor), 1)
 
