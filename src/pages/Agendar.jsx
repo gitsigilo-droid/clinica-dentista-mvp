@@ -22,7 +22,7 @@ export default function Agendar() {
     nome: usuario.nome,
     telefone: usuario.telefone ?? '',
     servicoId: params.get('servico') ?? '',
-    dentistaId: '',
+    dentistaId: params.get('dentista') ?? '',
     data: '',
     horario: '',
   })
